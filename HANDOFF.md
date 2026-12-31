@@ -2,13 +2,13 @@
 
 > 更新：2026-12-31 · 维护：求解造物社  
 > 用途：接手公开仓库维护前先读这一页；先读顺序：[文档协作规范](docs/collaboration.md) → [ROADMAP.md](ROADMAP.md) → 本文件。  
-> 公开联系：[GitHub Issues](https://github.com/deepskylight/deepskylight.github.io/issues) · QQ **2701927330**（实体版意向 / 商务 / 授权合作请注明来意）。
+> 公开联系：[GitHub Issues](https://github.com/deepskylight/deepskylight.github.io/issues) · QQ **2701927330**（实体版意愿 / 商务 / 授权合作请注明来意）。
 
 ## 一、当前公开面（2026-12-31 收口后）
 
 公开仓库只保留三类内容：
 
-1. **原创作品《万象天工》**：v1.6 正式外测版在线试玩页、项目说明。在线试玩免费，是实体版的广告牌；首页与说明页均带「实体版筹备中」入口。
+1. **原创作品《万象天工》**：v1.6 正式外测版在线试玩页、项目说明。在线试玩免费，是远期实体版的广告牌；首页与说明页均为「线上试玩中，实体版慢慢来」意愿入口（不排期、不定价、不预售）。
 2. **共享引擎库开发故事**：`engine-library/index.html` 与 `docs/development-story.md`（作者：答答）。**只讲故事，不公开图纸**。
 3. **公开文档与授权模板**：仓库规范、协作规范、发布说明、项目 README 模板、付费授权协议模板、客户交付清单模板、版权声明。
 
@@ -33,7 +33,7 @@
 | `START_HERE.md` | 新手指南：3 分钟路线、仓库地图、常见问题 |
 | `ROADMAP.md` | 2027 路线图与验收标准 |
 | `HANDOFF.md` | 本交接单 |
-| `projects/wanxiang-tiangong/README.md` | O04 项目说明：玩法、版本、实体版入口、更新记录 |
+| `projects/wanxiang-tiangong/README.md` | O04 项目说明：玩法、版本、实体版意愿入口、更新记录 |
 | `projects/wanxiang-tiangong/index.html` | O04 在线试玩页（由 `publish.yml` 自动覆盖，**不要手工改**） |
 | `engine-library/index.html` | 共享引擎库 · 开发故事页（静态单文件） |
 | `engine-library/README.md` | 故事页说明 |
@@ -56,8 +56,8 @@
 
 ## 五、下一步
 
-1. **《万象天工》好玩优先**：按玩家反馈修阻断与明显体验问题；维护首页「实体版筹备中」入口文案与联系路径（QQ 备注「实体版」 / GitHub Issues 留言）。
-2. **实体版前哨**：按月整理实体版意向反馈，评估打样、出版 / 发行合作与众筹路径；只记汇总，不公开个人信息。
+1. **《万象天工》好玩优先**：按玩家反馈修阻断与明显体验问题；维护首页「线上试玩中，实体版慢慢来」入口文案与联系路径（QQ 备注「实体版」 / GitHub Issues 留言）。
+2. **实体版观察（慢慢来）**：不设 KPI、不排期；随手记录实体版意愿反馈，等人多了再评估打样、出版 / 发行合作与众筹；只记汇总，不公开个人信息。
 3. **对外只讲故事**：共享引擎库不再加回清单、教程、源码或交互索引；新增对外内容先过 [docs/collaboration.md](docs/collaboration.md) 第九节公开红线。
 4. **版本记录**：视需要为可试玩版本建立 GitHub Releases 或版本记录。
 5. **仓库 About**：GitHub 连接器暂无修改仓库 About 的接口，需手动更新 Description / Website / Topics；建议文案见 [docs/repository-guide.md](docs/repository-guide.md)。
