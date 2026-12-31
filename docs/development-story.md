@@ -57,7 +57,7 @@
 
 这条路会越走越正规：**该公开的展示，我们大方摆出来；该保护的手艺，我们认真锁进抽屉；该回馈玩家的，我们一场一局做好。**
 
-如果你玩过《万象天工》，欢迎再去线上玩一局；想催实体版、聊玩法、提意见，或谈出版、发行、代理、众筹、海外翻译合作，都可以来找我——
+如果你玩过《万象天工》，欢迎再去线上玩一局；想聊聊实体版、聊玩法、提意见，或谈出版、发行、代理、众筹、海外翻译合作，都可以来找我——
 
 - 在线试玩：<https://deepskylight.github.io/projects/wanxiang-tiangong/>
 - 公开联系：QQ **2701927330** · [GitHub Issues](https://github.com/deepskylight/deepskylight.github.io/issues)
