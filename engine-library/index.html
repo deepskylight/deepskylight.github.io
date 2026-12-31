@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="共享引擎库的来历与开发故事：一套从《万象天工》里拆出来的桌游引擎，以及我们为什么把详细图纸收起来。">
+<title>共享引擎库 · 来历与开发故事｜求解造物社</title>
+<style>
+  :root{
+    --paper:#f3ecdc; --paper2:#ebe0cb; --card:#fffaf0; --ink:#2b261e; --muted:#6f6452;
+    --line:#d8ccb6; --gold:#a9771d; --gold-soft:#e9d3a4; --red:#a94336; --red-deep:#7f2f26;
+    --shadow:0 10px 34px rgba(66,48,22,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); line-height:1.9;
+    background:
+      radial-gradient(900px 460px at 12% -4%, #fdf8ec 0%, rgba(253,248,236,0) 62%),
+      radial-gradient(720px 420px at 100% 22%, #f6ead4 0%, rgba(246,234,212,0) 58%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+    font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  }
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .top{background:#231c12;color:#f5ebd5;border-bottom:3px solid var(--gold)}
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 20px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:1px;color:#f5ebd5;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+  .top nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .top nav a{color:#e6d8b5}
+
+  .hero{padding:54px 0 30px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:26px;align-items:center}
+  .kicker{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--gold)}
+  h1{font-size:clamp(38px,6.5vw,64px);line-height:1.12;margin:10px 0 14px;letter-spacing:3px;font-weight:900}
+  .subtitle{font-size:clamp(18px,2.4vw,23px);color:#564935;margin:0 0 16px;font-weight:600;letter-spacing:.5px}
+  .lead{font-size:16px;color:#5e523f;margin:0;max-width:690px}
+  .byline{margin-top:18px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted)}
+  .seal{
+    width:158px;height:158px;justify-self:end;border-radius:18px;background:var(--red);color:#fff4df;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    box-shadow:0 10px 28px rgba(127,47,38,.24), inset 0 0 0 5px rgba(255,244,223,.32), inset 0 0 0 7px rgba(127,47,38,.6);
+    transform:rotate(3deg);letter-spacing:3px;font-weight:900;text-align:center;line-height:1.35;
+  }
+  .seal b{font-size:23px;display:block}
+  .seal span{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;opacity:.9}
+
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 10%,var(--line) 90%,transparent);margin:8px 0 4px}
+
+  article{padding:8px 0 12px}
+  .chapter{padding:28px 0 8px}
+  .chapter-no{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--red);margin-bottom:4px}
+  h2{font-size:clamp(24px,3.4vw,34px);line-height:1.38;margin:0 0 14px;letter-spacing:1px;font-weight:900}
+  p{font-size:16.5px;margin:12px 0;color:#3b3328}
+  .drop::first-letter{font-size:3.1em;float:left;line-height:.9;margin:6px 10px 0 0;color:var(--red);font-weight:900}
+  strong{color:#231c12}
+  em{font-style:normal;border-bottom:2px solid var(--gold-soft);padding-bottom:1px}
+
+  .quote{
+    margin:22px 0;padding:18px 22px;border-left:4px solid var(--red);
+    background:rgba(255,250,240,.72);border-radius:0 14px 14px 0;
+    font-size:18px;line-height:1.85;color:#3c3020;box-shadow:var(--shadow);
+  }
+  .quote small{display:block;margin-top:8px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--muted);letter-spacing:.5px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 8px}
+  .card{background:rgba(255,250,240,.82);border:1px solid var(--line);border-radius:15px;padding:17px 17px 15px;box-shadow:var(--shadow)}
+  .card b{display:block;font-size:16px;margin-bottom:6px;color:var(--red-deep);letter-spacing:.5px}
+  .card p{font-size:13.5px;line-height:1.78;margin:0;color:#5c503e;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  .closed-box{
+    margin:24px 0 6px;padding:20px 22px;border-radius:16px;border:1px solid var(--line);
+    background:linear-gradient(135deg,rgba(255,250,240,.94),rgba(244,234,214,.86));box-shadow:var(--shadow);
+  }
+  .closed-box h3{margin:0 0 8px;font-size:18px;letter-spacing:.5px}
+  .closed-box ul{margin:8px 0 0;padding-left:1.2em;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:#514636;line-height:1.85}
+  .closed-box li{margin:4px 0}
+
+  .cta{
+    margin:34px 0 10px;padding:26px 24px;border-radius:18px;color:#f8eed8;
+    background:linear-gradient(135deg,#2a2116 0%,#3a2c19 64%,#4b3719 100%);
+    border:1px solid #5d4726;box-shadow:0 14px 34px rgba(40,28,12,.22);
+  }
+  .cta .kicker{color:#dfbd78}
+  .cta h2{color:#fff5df;margin-bottom:8px}
+  .cta p{color:#e7d9be;font-size:15px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px;border:1px solid #d8b46b;color:#f8eed8;background:rgba(216,180,107,.08)}
+  .btn:hover{text-decoration:none;background:rgba(216,180,107,.18)}
+  .btn.primary{background:#d8b46b;color:#2b1f0d;border-color:#d8b46b}
+  .btn.primary:hover{background:#e7c77f}
+
+  .sign{margin:28px 0 8px;padding-top:16px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .sign .who{font-size:18px;font-weight:900;letter-spacing:1px}
+  .sign .date{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;color:var(--muted)}
+
+  footer{margin-top:26px;border-top:1px solid var(--line);padding:18px 0 34px;color:var(--muted);font-size:12.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  footer .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+
+  @media (max-width:760px){
+    .hero{padding-top:34px}
+    .hero-grid{grid-template-columns:1fr;gap:18px}
+    .seal{width:112px;height:112px;justify-self:start;border-radius:14px;transform:rotate(2deg)}
+    .seal b{font-size:17px}
+    .seal span{font-size:8.5px}
+    .cards{grid-template-columns:1fr}
+    p{font-size:16px}
+    .quote{font-size:16.5px;padding:15px 17px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="https://deepskylight.github.io/">求解造物社</a>
+    <nav>
+      <a href="#origin">故事</a>
+      <a href="#why">为什么公开</a>
+      <a href="#boundary">公开边界</a>
+      <a href="/projects/wanxiang-tiangong/">玩一局万象天工</a>
+      <a href="https://github.com/deepskylight/deepskylight.github.io">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">共享引擎库 · 来历与开发故事</div>
+        <h1>给每张牌，<br>造一副能反复用的齿轮</h1>
+        <p class="subtitle">一套桌游引擎的来历，和我们为什么把图纸收起来。</p>
+        <p class="lead">这不是引擎清单，也不是教程。这里只讲一个故事：一群喜欢桌游的人，怎样从十多年前的一张牌开始，把一轮轮试错拆成零件，又在学会做生意的年纪，把最值钱的那部分锁回抽屉。</p>
+        <div class="byline">文 / 答答 · 出品 / 求解造物社 · 2026-12-31</div>
+      </div>
+      <div class="seal" aria-label="求解造物社印章"><b>求解<br>造物社</b><span>SHARED ENGINE</span></div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <article>
+    <section class="chapter" id="origin">
+      <div class="chapter-no">CHAPTER 01 · 起 点</div>
+      <h2>十多年前的一张牌</h2>
+      <p class="drop">故事不从代码开始，从一位玩家记得的一局牌开始。</p>
+      <p>十多年前，有一款老桌游陪他度过了很多时间。那副牌没有今天这么多特效，却让一个年轻人第一次明白：一张牌不只是图画和数字，它还可以和另一张牌咬合，像齿轮一样让整张桌子转起来。</p>
+      <p>很多年后，他把这份记忆带进 2026 年。2026 年 12 月，求解造物社真正开张。最先做的不是一部惊世之作，而是把旧日喜欢的规则重新读懂、拆开、做成能在浏览器里运行的小世界——一个壳、一套规则引擎、一副牌，输了能重开，赢了会想再来一局。</p>
+      <div class="quote">那时候还没有什么「技术资产」的说法，只有一股很朴素的热劲：喜欢的游戏，想亲手再做一遍；明白了的道理，想把它写下来。<small>答答 · 开发手记</small></div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-no">CHAPTER 02 · 打 磨</div>
+      <h2>先做出来，再学会打磨</h2>
+      <p>2026 年 12 月 28 日，工坊经历了一个像网络小说高潮章的日子：一天之内，三十三副新牌立了起来，加上前一天的作品，账本上写着三十四款。</p>
+      <p>高兴没有持续太久。真正的问题紧接着来了：牌能发，不等于好玩；规则能跑，不等于经得起反复玩。</p>
+      <p>于是有了「打磨期」——暂停开新，逐款试玩，记录在哪一步卡住、看到什么、怎么复现；把同类的毛病归并成一条条能复用的经验。也是在那些天，我们慢慢弄明白：<em>作品不是做出来的那一刻完成的，而是被认真玩过、修过，才慢慢成立。</em></p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-no">CHAPTER 03 · 零 件 柜</div>
+      <h2>把轮子拆下来</h2>
+      <p>做《万象天工》的时候，一个问题反复出现：抽牌、翻牌、回收、响应、特殊胜利……每冒出一个新点子，难道都要重新造一遍轮子？</p>
+      <p>2026 年 12 月 30 日，我们把《万象天工》里已经跑通的规则骨架拆下来，另立一册，取名「<strong>共享引擎库</strong>」。</p>
+      <p>它不挂任何作品的名字，不属于任何一款游戏。它像工坊后墙的一整面零件柜：每个抽屉里放着一种已经试过的机制——什么时候触发、怎样结算、边界在哪里、还能怎样改。此后每个新游戏开工前，先来这里查一查：有的直接拿来用，有的改一个旋钮就能长成新东西，实在没有再动手造。</p>
+      <p>后来，这个零件柜有了自己的编号和家谱：<strong>P 开头是普通引擎，W 开头是特殊胜利</strong>；有的已经上了牌桌，有的还躺在图纸上等技术成熟的那一天。</p>
+    </section>
+
+    <section class="chapter" id="why">
+      <div class="chapter-no">CHAPTER 04 · 分 寸</div>
+      <h2>为什么把来历讲出来</h2>
+      <p>有人问：既然引擎库这么值钱，为什么还要公开？</p>
+      <p>因为 2026 年 12 月 31 日，我们做了一个决定：<strong>把详细主档、源码、沙盘与实现脚本全部收归私有；对外只留这一页故事。</strong></p>
+      <p>不是小气，是想明白了三件事。</p>
+      <div class="cards">
+        <div class="card"><b>01 · 挡不住的聪明人</b><p>真正有心的人，玩一局《万象天工》也能看出门道。既然挡不住，不如大大方方告诉他：这套东西有来处，不是凭空变出来的。</p></div>
+        <div class="card"><b>02 · 故事与图纸分开</b><p>「知道我们有」和「拿走我们的实现」是两回事。故事可以讲，来历可以讲；能跑的源码、完整主档、沙盘断言和未发布牌表，得锁进抽屉。</p></div>
+        <div class="card"><b>03 · 试玩就是广告牌</b><p>《万象天工》的在线试玩，本来就是实体版的广告牌。不收门票，不怕你多玩几局，就怕你玩完不想再看第二眼。</p></div>
+      </div>
+      <div class="quote">若有一天它真的印成实体牌，希望你会说一句：这游戏我在线上玩过，值得。<small>写给未来拆开实体牌盒的你</small></div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-no">CHAPTER 05 · 收 起 来</div>
+      <h2>收起来的是图纸，不收起的是热爱</h2>
+      <p>从 2026 年 12 月 26 日到 31 日，不过几天，却像过了很久。</p>
+      <p>几天里，我们做过一天三十三款的狂梦，熬过打磨期的反复试玩，拆出了第一座共享引擎库，也学会了在公开之前先问一句：这东西放出去，是招牌，还是把家底送人？</p>
+      <p>现在，故事还在写。这条路会越走越正规：<strong>该公开的展示，我们大方摆出来；该保护的手艺，我们认真锁进抽屉；该回馈玩家的，我们一场一局做好。</strong></p>
+    </section>
+
+    <section class="closed-box" id="boundary">
+      <h3>公开边界 · 只讲故事，不公开图纸</h3>
+      <ul>
+        <li><strong>公开：</strong>本页开发故事、品牌与授权说明、《万象天工》在线试玩页。</li>
+        <li><strong>不公开：</strong>共享引擎库完整主档、引擎编号清单、卡效拆解与写卡教程、源码与 op 实现、沙盘断言、自动跑局与调参脚本、可执行卡表及未发布版本。</li>
+        <li><strong>授权合作：</strong>完整实现、定制开发与商业授权另行洽谈，以书面协议为准；公开页面不构成报价或授权承诺。</li>
+        <li><strong>第三方名称：</strong>本页不提供、也不授权任何第三方桌游的卡表、卡图、名称或源码。</li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <div class="kicker">下一步 · 去牌桌上见真章</div>
+      <h2>先玩一局，再决定要不要催实体版</h2>
+      <p>《万象天工》v1.6 正式外测版免费在线试玩：64 张唯一牌、四色三时代、一牌多用。实体版筹备中，欢迎玩完来提意见或留一句「我想要实体版」。</p>
+      <div class="cta-actions">
+        <a class="btn primary" href="/projects/wanxiang-tiangong/">进入《万象天工》试玩 →</a>
+        <a class="btn" href="https://github.com/deepskylight/deepskylight.github.io/issues">GitHub Issues</a>
+        <a class="btn" href="https://github.com/deepskylight/deepskylight.github.io/blob/main/LICENSE.md">版权与授权声明</a>
+      </div>
+    </section>
+
+    <div class="sign">
+      <div class="who">文 / 答答</div>
+      <div class="date">2026-12-31 · 写于求解造物社 · 公开联系 QQ 2701927330</div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/projects/wanxiang-tiangong/">万象天工在线试玩</a>
+      <a href="https://github.com/deepskylight/deepskylight.github.io">GitHub 仓库</a>
+      <a href="https://github.com/deepskylight/deepskylight.github.io/issues">GitHub Issues</a>
+      <a href="https://github.com/deepskylight/deepskylight.github.io/blob/main/LICENSE.md">版权与授权</a>
+    </div>
+    <div>© 2026 求解造物社 · 本页文字为原创开发故事；共享引擎库完整主档、源码、沙盘与实现脚本保留在私有环境，不随公开仓库发布。</div>
+  </div>
+</footer>
+</body>
+</html>
