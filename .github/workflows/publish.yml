@@ -1,0 +1,36 @@
+name: Publish games
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/publish.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download game html
+        run: |
+          mkdir -p projects/wanxiang-tiangong
+          curl --http1.1 --connect-timeout 20 --max-time 180 -L --fail --retry 5 --retry-all-errors --retry-delay 5 -o projects/wanxiang-tiangong/index.html "https://aka.doubaocdn.com/s/BQgvM7BXUV"
+          ls -l projects/wanxiang-tiangong/index.html
+          head -c 120 projects/wanxiang-tiangong/index.html
+
+      - name: Commit generated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/wanxiang-tiangong/index.html
+          if git diff --cached --quiet; then
+            echo "No change to generated pages"
+          else
+            git commit -m "Publish 万象天工 v1.6 在线试玩页"
+            git push
+          fi
