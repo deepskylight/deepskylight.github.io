@@ -19,7 +19,7 @@
 | `HANDOFF.md` | 公开仓库维护交接单 | 当前公开面、线上入口、关键文件、发布流程与下一步 |
 | `index.html` | 根路径兼容入口 | 只做跳转到 `projects/wanxiang-tiangong/`，不直接放游戏逻辑 |
 | `projects/README.md` | 项目总览 | 只列公开项目；当前只有 O04《万象天工》 |
-| `projects/wanxiang-tiangong/README.md` | O04 项目说明 | 定位、状态、玩法、在线入口、实体版入口、目录说明、更新记录 |
+| `projects/wanxiang-tiangong/README.md` | O04 项目说明 | 定位、状态、玩法、在线入口、实体版意愿入口、目录说明、更新记录 |
 | `projects/wanxiang-tiangong/index.html` | 万象天工在线试玩页 | 由 GitHub Actions 自动生成，**不要手工编辑** |
 | `engine-library/index.html` | 共享引擎库 · 开发故事页 | 单文件静态故事页：只讲来历与公开边界，不列编号清单、不公开教程 / 源码 / 沙盘、不做搜索筛选或管理台 |
 | `engine-library/README.md` | 故事页说明 | 说明页面定位与公开边界 |

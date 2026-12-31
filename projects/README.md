@@ -6,7 +6,7 @@
 
 | 编号 | 项目 | 类型 | 状态 | 仓库入口 |
 |---|---|---|---|---|
-| O04 | [万象天工](wanxiang-tiangong/README.md) | 求解造物社原创双人卡牌桌游 · 64 张 · 四色三时代 · 免费在线试玩 | **v1.6 正式外测版** · 实体版筹备中 | [在线试玩](https://deepskylight.github.io/projects/wanxiang-tiangong/) |
+| O04 | [万象天工](wanxiang-tiangong/README.md) | 求解造物社原创双人卡牌桌游 · 64 张 · 四色三时代 · 免费在线试玩 | **v1.6 正式外测版** · 实体版慢慢来 | [在线试玩](https://deepskylight.github.io/projects/wanxiang-tiangong/) |
 
 ## 开发故事
 
